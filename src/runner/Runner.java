@@ -10,9 +10,6 @@ public class Runner {
 		Cheese[] cheeses = new Cheese[10];
 		Scanner sc = new Scanner(System.in);
 		int count = 0;
-		String name;
-		double priceKilo;
-		double kilo;
 		cheeses[count] = new Cheese("pera", 15000, 8);
 		count++;
 		cheeses[count] = new Cheese("crema", 12000, 12);
@@ -21,9 +18,13 @@ public class Runner {
 		count++;
 		int option;
 		do {
-			System.out.println("1. Listar" + "\n" + "2. Agregar queso" + "\n" + "3. Vender queso" + "\n" + "0. Salir");
+			System.out.println("1. Listar" + "\n" + "2. Agregar queso" + "\n" + "3. Vender queso" + "\n" + "4. Buscar"
+					+ "\n" + "5. Estadísticas" + "\n" + "0. Salir");
 			option = sc.nextInt();
-
+			String name;
+			double priceKilo;
+			double kilo;
+			boolean found = false;
 			switch (option) {
 			case 1:
 				for (int i = 0; i < count; i++) {
@@ -46,7 +47,6 @@ public class Runner {
 				}
 				break;
 			case 3:
-				boolean found = false;
 				System.out.println("Nombre del queso: ");
 				name = sc.next();
 				System.out.println("Kilos: ");
@@ -63,7 +63,36 @@ public class Runner {
 					}
 				}
 				if (!found) {
-					System.out.println("No hay queso " + name);					
+					System.out.println("No hay queso " + name);
+				}
+				break;
+			case 4:
+				System.out.println("Nombre del queso: ");
+				name = sc.next();
+				for (int i = 0; i < count && !found; i++) {
+					if (cheeses[i].getName().equals(name)) {
+						System.out.println(cheeses[i]);
+						found = true;
+					}
+				}
+				if (!found) {
+					System.out.println("No hay queso " + name);
+				}
+				break;
+			case 5:
+				Cheese expensive = cheeses[0];
+				double total = 0;
+				if (count == 0) {
+					System.out.println("No hay quesos");
+				} else {
+					for (int i = 0; i < count; i++) {
+						total += cheeses[i].getPrice() * cheeses[i].getStock();
+						if (expensive.getPrice() < cheeses[i].getPrice()) {
+							expensive = cheeses[i];
+						}
+					}
+					System.out.println("Queso más caro: " + expensive.getName());
+					System.out.println("Valor total del inventario: " + total);
 				}
 				break;
 			case 0:
