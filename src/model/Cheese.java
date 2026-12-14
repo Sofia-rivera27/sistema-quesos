@@ -35,6 +35,10 @@ public class Cheese {
 		this.stockKilo = stock;
 	}
 
+	public void sell(double kilos) {
+		setStock(getStock() - kilos);
+	}
+	
 	@Override
 	public String toString() {
 		return "Queso(Nombre: " + name + ", precio: " + pricePerKilo + ", stock: " + stockKilo + ")";
