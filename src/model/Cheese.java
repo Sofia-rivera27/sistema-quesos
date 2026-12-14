@@ -2,10 +2,10 @@ package model;
 
 public class Cheese {
 	private String name;
-	private Double pricePerKilo;
-	private Double stockKilo;
+	private double pricePerKilo;
+	private double stockKilo;
 
-	public Cheese(String name, Double price, Double stock) {
+	public Cheese(String name, double price, double stock) {
 		this.name = name;
 		this.pricePerKilo = price;
 		this.stockKilo = stock;
@@ -15,11 +15,11 @@ public class Cheese {
 		return name;
 	}
 
-	public Double getPrice() {
+	public double getPrice() {
 		return pricePerKilo;
 	}
 
-	public Double getStock() {
+	public double getStock() {
 		return stockKilo;
 	}
 
@@ -27,11 +27,11 @@ public class Cheese {
 		this.name = name;
 	}
 
-	public void setPrice(Double price) {
+	public void setPrice(double price) {
 		this.pricePerKilo = price;
 	}
 
-	public void setStock(Double stock) {
+	public void setStock(double stock) {
 		this.stockKilo = stock;
 	}
 
