@@ -39,9 +39,14 @@ public class Cheese {
 		setStock(getStock() - kilos);
 	}
 	
+	public double calculatePrice(double kilo) {
+		return getPrice() * kilo;
+	}
+	
 	@Override
 	public String toString() {
 		return "Queso(Nombre: " + name + ", precio: " + pricePerKilo + ", stock: " + stockKilo + ")";
 	}
+	
 
 }
