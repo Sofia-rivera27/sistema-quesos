@@ -1,7 +1,8 @@
 package model;
 
 public class CheeseShop {
-	private Cheese[] cheeses = new Cheese[10];
+	private static final int MAX_CHEESES = 10;
+	private Cheese[] cheeses = new Cheese[MAX_CHEESES];
 	private int count = 0;
 
 	public CheeseShop() {
